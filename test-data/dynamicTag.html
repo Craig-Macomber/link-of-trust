@@ -1,0 +1,24 @@
+<body>
+</body>
+
+<script src="data:text/html;charset=utf-8,alert(%22Hello!%20I%20am%20an%20alert%20box!!%22)%3B" integrity="sha256-hwiBiBsi+DSUejzif8I++bJQ8c03Q8bhT1qVAuoM/H0=" crossorigin="anonymous"></script>
+
+<script>
+    const text = 'alert("This should not run due to incorrect hash.");';
+    const url = "data:text/html;charset=utf-8,"+encodeURIComponent(text);
+
+    async function add_tag() {
+        const s = document.createElement("script");
+        s.setAttribute("src", url);
+        const correct_hash = new Uint8Array(await crypto.subtle.digest("SHA-256", new TextEncoder().encode(text))).toBase64();
+        s.setAttribute("integrity", "sha256-"+correct_hash);
+        // s.setAttribute("integrity", "sha256-incorrect_hash");
+        s.setAttribute("crossorigin", "anonymous");
+        document.body.appendChild(s);
+        s.onload = (ev) => {
+            alert("after!");
+        }
+    }
+
+    add_tag();
+</script>

@@ -1,0 +1,19 @@
+<body>
+</body>
+
+<script>
+    document.body.appendChild(document.createTextNode("isSecureContext (outer):" + isSecureContext.toString()));
+    document.body.appendChild(document.createElement("p"));
+    window.onload = () => {
+        const iframeHTML = `
+<!DOCTYPE html>
+<body>
+</body>
+<script>
+document.body.appendChild(document.createTextNode("isSecureContext (inner):" + isSecureContext.toString()));
+<\/script>`;
+        const frame = document.createElement("iframe");
+        frame.src = "data:text/html;charset=utf-8," + encodeURIComponent(iframeHTML);
+        document.body.appendChild(frame);
+    }
+</script>

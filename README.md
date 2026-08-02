@@ -37,3 +37,12 @@ The tool can then be run with:
 
 `cargo run -- http://127.0.0.1:8000/demo.js`
 
+A more complex demo with chain loaded and integrity checked JavaScript and WebAssembly files:
+
+`cargo run -- http://127.0.0.1:8000/test2.html`
+
+Emits:
+
+> As Data URI: [data:text/html;charset=utf-8,%3c!DOCTYPE%20html%3e%0a%3cscript%20src%3d%22http%3a%2f%2f127.0.0.1%3a8000%2floader.js%22%20integrity%3d%22sha256-%2fMyD%2bkclUXV1MDmUrxYI6kjIxWTVPOSCECCuKD465Ho%3d%22%20crossorigin%3d%22anonymous%22%3e%3c%2fscript%3e%0a%3cscript%20src%3d%22http%3a%2f%2f127.0.0.1%3a8000%2floader_demo.js%22%20integrity%3d%22sha256-bKBA6D%2bYyPZj6p4t3nZEXBHZg3d41XGygedm3JTrZu8%3d%22%20crossorigin%3d%22anonymous%22%3e%3c%2fscript%3e](data:text/html;charset=utf-8,%3c!DOCTYPE%20html%3e%0a%3cscript%20src%3d%22http%3a%2f%2f127.0.0.1%3a8000%2floader.js%22%20integrity%3d%22sha256-%2fMyD%2bkclUXV1MDmUrxYI6kjIxWTVPOSCECCuKD465Ho%3d%22%20crossorigin%3d%22anonymous%22%3e%3c%2fscript%3e%0a%3cscript%20src%3d%22http%3a%2f%2f127.0.0.1%3a8000%2floader_demo.js%22%20integrity%3d%22sha256-bKBA6D%2bYyPZj6p4t3nZEXBHZg3d41XGygedm3JTrZu8%3d%22%20crossorigin%3d%22anonymous%22%3e%3c%2fscript%3e)
+
+That link depends on loading the loader and demos from http://127.0.0.1:8000/, so it won't work if you don't have the server running locally.

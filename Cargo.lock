@@ -660,6 +660,7 @@ name = "link-of-trust"
 version = "0.1.0"
 dependencies = [
  "base64 0.23.0",
+ "bytes",
  "reqwest",
  "sha2",
  "tokio",

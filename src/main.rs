@@ -1,6 +1,7 @@
 use std::env;
 
 use base64::Engine;
+use bytes::Bytes;
 use sha2::Digest;
 
 #[tokio::main]
@@ -17,6 +18,8 @@ async fn main() -> Result<(), Box<dyn std::error::Error>> {
     let bytes = response.bytes().await?;
 
     println!("\nAs Data URI: {}\n\n", data_url(str::from_utf8(&bytes)?));
+
+    println!("\nAs Data URI Base64: {}\n\n", data_url_base64(&bytes));
     
 
     let hash = sha2::Sha256::digest(bytes);
@@ -27,7 +30,7 @@ async fn main() -> Result<(), Box<dyn std::error::Error>> {
     // See https://developer.mozilla.org/en-US/docs/Web/Security/Defenses/Subresource_Integrity#subresource_integrity_and_cors
     let page = format!("<!DOCTYPE html><script src=\"{url}\" integrity=\"sha256-{base_64_hash}\" crossorigin=\"anonymous\"></script>");
     println!("Wrapped HTML: {}", page);
-    println!("Wrapped as Data URI: {}", data_url(page));
+    println!("Wrapped as Data URI: {}", data_url_base64(&Bytes::from(page)));
 
     Ok(())
 }
@@ -35,4 +38,9 @@ async fn main() -> Result<(), Box<dyn std::error::Error>> {
 fn data_url(content: impl AsRef<str>) -> String {
     let uri_component = uri_encode::encode_uri_component(content);
     format!("data:text/html;charset=utf-8,{uri_component}")
+}
+
+fn data_url_base64(content: &Bytes) -> String {
+    let uri_component = base64::prelude::BASE64_STANDARD.encode(content);
+    format!("data:text/html;base64,{uri_component}")
 }

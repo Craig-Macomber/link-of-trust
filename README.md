@@ -37,12 +37,23 @@ The tool can then be run with:
 
 `cargo run -- http://127.0.0.1:8000/demo.js`
 
+Emits:
+
+> ...
+> As Data URI Base64: data:text/html;base64,YWxlcnQoIkhlbGxvIGZyb20gZGVtby5qcyIpOw==
+>
+> Wrapped HTML: <!DOCTYPE html><script src="http://127.0.0.1:8000/demo.js" integrity="sha256-dBjY6L01Bez5XhkEHqCuxyLanU/Y++Rc0iKlZsKwOeU=" crossorigin="anonymous"></script>
+> Wrapped as Data URI: [data:text/html;base64,PCFET0NUWVBFIGh0bWw+PHNjcmlwdCBzcmM9Imh0dHA6Ly8xMjcuMC4wLjE6ODAwMC9kZW1vLmpzIiBpbnRlZ3JpdHk9InNoYTI1Ni1kQmpZNkwwMUJlejVYaGtFSHFDdXh5TGFuVS9ZKytSYzBpS2xac0t3T2VVPSIgY3Jvc3NvcmlnaW49ImFub255bW91cyI+PC9zY3JpcHQ+](data:text/html;base64,PCFET0NUWVBFIGh0bWw+PHNjcmlwdCBzcmM9Imh0dHA6Ly8xMjcuMC4wLjE6ODAwMC9kZW1vLmpzIiBpbnRlZ3JpdHk9InNoYTI1Ni1kQmpZNkwwMUJlejVYaGtFSHFDdXh5TGFuVS9ZKytSYzBpS2xac0t3T2VVPSIgY3Jvc3NvcmlnaW49ImFub255bW91cyI+PC9zY3JpcHQ+)
+
+That link may not be clickable due to markdown renderer limitations and/or browser policy, but it should be copyable and bookmark-able. 
+
 A more complex demo with chain loaded and integrity checked JavaScript and WebAssembly files:
 
 `cargo run -- http://127.0.0.1:8000/test2.html`
 
 Emits:
 
-> As Data URI: [data:text/html;charset=utf-8,%3c!DOCTYPE%20html%3e%0a%3cscript%20src%3d%22http%3a%2f%2f127.0.0.1%3a8000%2floader.js%22%20integrity%3d%22sha256-%2fMyD%2bkclUXV1MDmUrxYI6kjIxWTVPOSCECCuKD465Ho%3d%22%20crossorigin%3d%22anonymous%22%3e%3c%2fscript%3e%0a%3cscript%20src%3d%22http%3a%2f%2f127.0.0.1%3a8000%2floader_demo.js%22%20integrity%3d%22sha256-bKBA6D%2bYyPZj6p4t3nZEXBHZg3d41XGygedm3JTrZu8%3d%22%20crossorigin%3d%22anonymous%22%3e%3c%2fscript%3e](data:text/html;charset=utf-8,%3c!DOCTYPE%20html%3e%0a%3cscript%20src%3d%22http%3a%2f%2f127.0.0.1%3a8000%2floader.js%22%20integrity%3d%22sha256-%2fMyD%2bkclUXV1MDmUrxYI6kjIxWTVPOSCECCuKD465Ho%3d%22%20crossorigin%3d%22anonymous%22%3e%3c%2fscript%3e%0a%3cscript%20src%3d%22http%3a%2f%2f127.0.0.1%3a8000%2floader_demo.js%22%20integrity%3d%22sha256-bKBA6D%2bYyPZj6p4t3nZEXBHZg3d41XGygedm3JTrZu8%3d%22%20crossorigin%3d%22anonymous%22%3e%3c%2fscript%3e)
+> As Data URI Base64: [data:text/html;base64,PCFET0NUWVBFIGh0bWw+CjxzY3JpcHQgc3JjPSJodHRwOi8vMTI3LjAuMC4xOjgwMDAvbG9hZGVyLmpzIiBpbnRlZ3JpdHk9InNoYTI1Ni0vTXlEK2tjbFVYVjFNRG1VcnhZSTZrakl4V1RWUE9TQ0VDQ3VLRDQ2NUhvPSIgY3Jvc3NvcmlnaW49ImFub255bW91cyI+PC9zY3JpcHQ+CjxzY3JpcHQgc3JjPSJodHRwOi8vMTI3LjAuMC4xOjgwMDAvbG9hZGVyX2RlbW8uanMiIGludGVncml0eT0ic2hhMjU2LWJLQkE2RCtZeVBaajZwNHQzblpFWEJIWmczZDQxWEd5Z2VkbTNKVHJadTg9IiBjcm9zc29yaWdpbj0iYW5vbnltb3VzIj48L3NjcmlwdD4=](data:text/html;base64,PCFET0NUWVBFIGh0bWw+CjxzY3JpcHQgc3JjPSJodHRwOi8vMTI3LjAuMC4xOjgwMDAvbG9hZGVyLmpzIiBpbnRlZ3JpdHk9InNoYTI1Ni0vTXlEK2tjbFVYVjFNRG1VcnhZSTZrakl4V1RWUE9TQ0VDQ3VLRDQ2NUhvPSIgY3Jvc3NvcmlnaW49ImFub255bW91cyI+PC9zY3JpcHQ+CjxzY3JpcHQgc3JjPSJodHRwOi8vMTI3LjAuMC4xOjgwMDAvbG9hZGVyX2RlbW8uanMiIGludGVncml0eT0ic2hhMjU2LWJLQkE2RCtZeVBaajZwNHQzblpFWEJIWmczZDQxWEd5Z2VkbTNKVHJadTg9IiBjcm9zc29yaWdpbj0iYW5vbnltb3VzIj48L3NjcmlwdD4=)
 
 That link depends on loading the loader and demos from http://127.0.0.1:8000/, so it won't work if you don't have the server running locally.
+Its also unlikely to be clickable, but it may be copy past-able.
